@@ -46,8 +46,9 @@ export class CoronaExchange extends Exchange {
       const [json] = (await response.json()) as GetExchangeRateResponse;
       return this.parseRate(json.exchangeRate);
     } catch (err) {
+      void err;
       // @TODO: log error
-      console.error(err);
+      // console.error(err);
       return null;
     }
   }

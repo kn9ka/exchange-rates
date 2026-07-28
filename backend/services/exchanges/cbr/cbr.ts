@@ -35,10 +35,7 @@ export class CBRExchange extends Exchange {
     }, {});
   }
 
-  async getExchangeRate(
-    currencyIn: typeof Currency.RUB,
-    currencyOut: Currency
-  ) {
+  async getExchangeRate(currencyIn: typeof Currency.RUB, currencyOut: Currency) {
     try {
       const response = await fetch(this.API_URL);
       console.log(this.API_URL, response.status);

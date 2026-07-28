@@ -1,15 +1,19 @@
-// since there's no dynamic data here, we can prerender
-// it so that it gets served as a static asset in production
+import { error, type Load } from '@sveltejs/kit';
+import { PUBLIC_API_URL } from '$env/static/public';
+import type { ExchangesResponse } from './types';
+
 export const prerender = true;
 
-// type ExchangeRate = Record<string, number>;
-// type RatesResponse = Record<string, ExchangeRate>;
+export const load: Load = async ({
+  fetch,
+}): Promise<{
+  services: ExchangesResponse;
+}> => {
+  const res = await fetch(`${PUBLIC_API_URL}/exchanges`);
 
-// export const load = async (): Promise<RatesResponse> => {
-// 	const response = await fetch('http://localhost:3000/exchanges/rates');
-// 	if (!response.ok) {
-// 		// @TODO: do stuff
-// 		console.error('something went wrong');
-// 	}
-// 	return await response.json();
-// };
+  if (!res.ok) {
+    throw error(502, 'Failed to load exchanges');
+  }
+
+  return { services: await res.json() };
+};

@@ -1,35 +1,38 @@
 <script>
-	import Footer from '../components/Footer/Footer.svelte';
-	import Header from '../components/Header/Header.svelte';
-	import './styles.css';
+	import Header from "../components/Header/Header.svelte";
+	import Footer from "../components/Footer/Footer.svelte";
+	import "../app.css";
 </script>
 
-<div class="flex min-h-screen flex-col">
-	<Header />
+<main class="relative overflow-hidden text-zinc-100 min-h-dvh bg-[#09090b]">
+	<!-- Фоновое свечение -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden">
+		<div
+			class="absolute left-1/2 -top-65
+             h-140 w-190
+             -translate-x-1/2
+             rounded-full
+             bg-zinc-700/10
+             blur-[140px]"
+		></div>
 
-	<main class="mx-auto my-0 box-border flex w-full flex-1 flex-col p-1">
+		<div
+			class="absolute -bottom-65 -right-45
+             h-120 w-120
+             rounded-full
+             bg-slate-700/10
+             blur-[140px]"
+		></div>
+	</div>
+
+	<div
+		class="relative z-10 mx-auto min-h-screen w-full max-w-7xl
+           px-5 py-10
+           sm:px-8 sm:py-12
+           lg:px-10 lg:py-16"
+	>
+		<Header />
 		<slot />
-	</main>
-	<Footer />
-</div>
-
-<style lang="postcss">
-	:global(:root) {
-		font-family: theme(fontFamily.sans);
-		color: theme(colors.neutral.200);
-	}
-
-	:global(body) {
-		min-height: 100%;
-		margin: 0;
-		height: 100vh;
-		overflow: hidden;
-		background: #005c97;
-		background: -webkit-linear-gradient(to bottom, #363795, #005c97);
-		background: linear-gradient(to bottom, #363795, #005c97);
-	}
-
-	:global(html) {
-		height: 100%;
-	}
-</style>
+		<Footer />
+	</div>
+</main>

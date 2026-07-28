@@ -1,9 +1,6 @@
 import { FastifyInstance } from "fastify";
 import z from "zod";
-import {
-  ExchangeServiceName,
-  ExchangeServices,
-} from "../../../services/exchanges";
+import { ExchangeServiceName, ExchangeServices } from "../../../services/exchanges";
 
 const FIVE_MINUTES = 60 * 1000 * 5;
 const CACHE_TIMEOUT = FIVE_MINUTES;
@@ -14,10 +11,11 @@ const ratesSchema = {
       z.literal(ExchangeServiceName.CBR),
       z.literal(ExchangeServiceName.Contact),
       z.literal(ExchangeServiceName.Corona),
+      z.literal(ExchangeServiceName.Multitransfer),
     ]),
   }),
   response: {
-    200: z.record(z.number().nullable()),
+    200: z.record(z.string(), z.number().nullable()),
   } as const,
 };
 
@@ -31,9 +29,7 @@ const router = async (fastify: FastifyInstance) => {
       throw new Error(`Service ${serviceName} does not exist`);
     }
 
-    const cached = await fastify.abscache.get<Record<string, number | null>>(
-      serviceName
-    );
+    const cached = await fastify.abscache.get<Record<string, number | null>>(serviceName);
 
     if (cached && Object.values(cached.item).every((v) => v !== null)) {
       return reply.send(cached.item);
@@ -46,10 +42,7 @@ const router = async (fastify: FastifyInstance) => {
     const rates: Record<string, number | null> = {};
 
     for (let currency of currencies) {
-      rates[currency] = await exchangeService.getExchangeRate(
-        inCurrency,
-        currency
-      );
+      rates[currency] = await exchangeService.getExchangeRate(inCurrency, currency);
     }
 
     await fastify.abscache.set(serviceName, rates, CACHE_TIMEOUT);

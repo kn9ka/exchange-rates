@@ -1,10 +1,5 @@
 import { Exchange } from "../types";
-import {
-  AccessTokenResponse,
-  BankCode,
-  CreateExchangeFormResponse,
-  GetFeeResponse,
-} from "./types";
+import { AccessTokenResponse, BankCode, CreateExchangeFormResponse, GetFeeResponse } from "./types";
 import { Currency } from "../types";
 
 const TEN_MINUTES = 1000 * 60 * 10;
@@ -55,9 +50,8 @@ export class ContactExchange extends Exchange {
       headers: {
         "Content-Type": "application/json",
         Cookie: this.cookies ?? "",
-        ...(this.accessToken
-          ? { authorization: `SplitTokenV2 ${this.accessToken}` }
-          : {}),
+        ...(this.accessToken ? { authorization: `SplitTokenV2 ${this.accessToken}` } : {}),
+        // oxlint-disable-next-line unicorn/no-useless-fallback-in-spread
         ...(request.headers ?? {}),
       },
     };
@@ -161,8 +155,9 @@ export class ContactExchange extends Exchange {
       await this.fillExchangeForm(currency);
       return await this.getRate();
     } catch (err) {
+      void err;
       // @TODO: log error
-      console.error(err);
+      // console.error(err);
       return null;
     }
   }

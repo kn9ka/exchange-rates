@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@import '@fontsource-variable/noto-sans';
+@import '@fontsource/fira-mono/400.css';
+@import '@fontsource/fira-mono/500.css';
+
+@theme {
+  --font-sans: 'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: #09090b;
+  overscroll-behavior: none;
+  font-family: theme(fontFamily.sans);
+}

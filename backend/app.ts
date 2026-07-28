@@ -7,10 +7,7 @@ import { FastifyInstance, FastifyRegisterOptions } from "fastify";
 // Pass --options via CLI arguments in command to enable these options.
 export const options = {};
 
-const registerApp = async (
-  fastify: FastifyInstance,
-  opts: FastifyRegisterOptions<{}>
-) => {
+const registerApp = async (fastify: FastifyInstance, opts: FastifyRegisterOptions<{}>) => {
   fastify.register(AutoLoad, {
     dir: path.join(__dirname, "plugins"),
     options: Object.assign({}, opts),

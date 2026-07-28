@@ -17,15 +17,12 @@ app.register(appService);
 const GRACE_DELAY = Number(process.env.FASTIFY_CLOSE_GRACE_DELAY) || 500;
 const SERVER_PORT = Number(process.env.SERVER_PORT) || 3000;
 
-const closeListeners = closeWithGrace(
-  { delay: GRACE_DELAY },
-  async ({ err }) => {
-    if (err) {
-      app.log.error(err);
-    }
-    await app.close();
+const closeListeners = closeWithGrace({ delay: GRACE_DELAY }, async ({ err }) => {
+  if (err) {
+    app.log.error(err);
   }
-);
+  await app.close();
+});
 
 app.addHook("onClose", (_, done) => {
   closeListeners.uninstall();

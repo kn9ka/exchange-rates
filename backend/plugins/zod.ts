@@ -3,11 +3,7 @@
 import { FastifyBaseLogger, RawServerDefault } from "fastify";
 import fp from "fastify-plugin";
 
-import {
-  serializerCompiler,
-  validatorCompiler,
-  ZodTypeProvider,
-} from "fastify-type-provider-zod";
+import { serializerCompiler, validatorCompiler, ZodTypeProvider } from "fastify-type-provider-zod";
 import { IncomingMessage, ServerResponse } from "http";
 
 /**
