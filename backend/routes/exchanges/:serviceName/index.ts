@@ -8,6 +8,7 @@ const CACHE_TIMEOUT = FIVE_MINUTES;
 const ratesSchema = {
   params: z.object({
     serviceName: z.union([
+      z.literal(ExchangeServiceName.Avosend),
       z.literal(ExchangeServiceName.CBR),
       z.literal(ExchangeServiceName.Contact),
       z.literal(ExchangeServiceName.Corona),

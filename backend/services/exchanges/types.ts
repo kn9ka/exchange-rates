@@ -7,6 +7,7 @@ export abstract class Exchange {
 }
 
 export const ExchangeServiceName = {
+  Avosend: "avosend",
   Corona: "corona",
   Contact: "contact",
   Multitransfer: "multitransfer",
