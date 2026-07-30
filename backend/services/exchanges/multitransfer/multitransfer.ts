@@ -18,11 +18,11 @@ export class MultitransferExchange extends Exchange {
   }
 
   private xRequestId() {
-    return "9da89503-af72-4920-92fa-cf7f9230c1fe";
+    return "58cb9b92-0612-4c56-b5fd-e91d3a686dc5";
   }
 
   private fhpSessionId() {
-    return "5cd1127d-d6b9-4e0d-bd7b-7fbeb5c1f5a9";
+    return "03061cd8-8e2c-4006-a520-6048a344a522";
   }
 
   private buildRequest(): RequestInit {
