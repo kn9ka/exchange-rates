@@ -13,9 +13,4 @@ export const ExchangeServices: Record<ExchangeServiceName, Exchange> = {
   [ExchangeServiceName.Multitransfer]: new MultitransferExchange(),
 };
 
-export { AvosendExchange } from "./avosend";
-export { CBRExchange } from "./cbr";
-export { ContactExchange } from "./contact";
-export { CoronaExchange } from "./corona";
-export { MultitransferExchange } from "./multitransfer";
-export * from "./types";
+export { ExchangeServiceName } from "./types";

@@ -6,11 +6,7 @@ export const BankCode = {
 
 export type BankCode = (typeof BankCode)[keyof typeof BankCode];
 
-export const FeeType = {
-  Exact: "EXACT",
-} as const;
-
-export type FeeType = (typeof FeeType)[keyof typeof FeeType];
+type FeeType = "EXACT";
 
 export type AccessTokenResponse = {
   accessToken: string;

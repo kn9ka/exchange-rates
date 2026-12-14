@@ -1,4 +1,4 @@
-export type ExchangeRate = {
+type ExchangeRate = {
   sendingCurrency: {
     id: string;
     code: string;

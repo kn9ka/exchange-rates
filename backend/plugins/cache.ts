@@ -2,19 +2,12 @@
 
 import { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
-import fastifyCaching from "@fastify/caching";
 
-export const cache = require("abstract-cache")({
+const cache = require("abstract-cache")({
   useAwait: true,
 });
 
-/**
- * @see https://github.com/fastify/fastify-caching
- */
 const plugin = fp((fastify: FastifyInstance, _, done) => {
-  fastify.register(fastifyCaching, {
-    cache,
-  });
   fastify.decorate("abscache", cache);
   done();
 });

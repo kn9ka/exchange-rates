@@ -1,4 +1,4 @@
-export type Valute = {
+type Valute = {
   CharCode: string;
   Name: string;
   Nominal: number;

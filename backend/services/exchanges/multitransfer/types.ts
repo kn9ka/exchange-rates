@@ -31,7 +31,7 @@ export type CommissionsRequest = {
   };
 };
 
-export type Commission = {
+type Commission = {
   money: {
     rate: string;
   };
