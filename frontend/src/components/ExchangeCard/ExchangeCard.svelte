@@ -1,16 +1,13 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { ExchangeNames, Exchanges } from "../../routes/constants";
-	import { PUBLIC_API_URL } from "$env/static/public";
-	import clsx from "clsx";
+	import { ExchangeNames, type Exchanges } from "../../routes/constants";
+	import { PUBLIC_API_URL } from "$app/env/public";
 	import dayjs, { type Dayjs } from "dayjs";
 	import relativeTime from "dayjs/plugin/relativeTime";
 	dayjs.extend(relativeTime);
 
-	const { serviceName, url = "" }: { serviceName: Exchanges; url: string } =
+	const { serviceName, url }: { serviceName: Exchanges; url: string } =
 		$props();
-
-	const translatedServiceName = $derived(ExchangeNames[serviceName]);
 
 	let rates = $state<Record<string, number | null>>({});
 	let isLoading = $state(false);
@@ -26,7 +23,7 @@
 			isLoading = true;
 			const response = await fetch(
 				`${PUBLIC_API_URL}/exchanges/${serviceName}/rates`,
-				controller ? { signal: controller.signal } : {},
+				{ signal: controller.signal },
 			);
 
 			if (!response.ok) {
@@ -48,18 +45,19 @@
 
 	onMount(() => {
 		fetchServiceRates();
-		const id = setInterval(fetchServiceRates, 60_000);
-		return () => clearInterval(id);
+		const id = setInterval(() => {
+			now = dayjs();
+			fetchServiceRates();
+		}, 60_000);
+		return () => {
+			clearInterval(id);
+			controller?.abort();
+		};
 	});
 
 	const isUnavailable = $derived(
 		Object.values(rates).every((rate) => !rate),
 	);
-
-	$effect(() => {
-		const id = setInterval(() => (now = dayjs()), 60_000);
-		return () => clearInterval(id);
-	});
 
 	const updatedDuration = $derived(
 		lastUpdatedAt ? now.from(lastUpdatedAt) : null,
@@ -67,15 +65,15 @@
 </script>
 
 <article
-	class={clsx(
-		"group relative flex flex-col min-h-50 overflow-hidden rounded-2xl border p-5",
+	class={[
+		"relative flex flex-col min-h-50 overflow-hidden rounded-2xl border p-5",
 		"transition duration-200",
 		{
 			"border-zinc-800/80 bg-zinc-900/40 opacity-75": isUnavailable,
 			"border-zinc-800 bg-zinc-900/80 shadow-[0_16px_50px_-28px_rgba(0,0,0,0.9)] hover:-translate-y-0.5 hover:border-zinc-700 hover:bg-zinc-900":
 				!isUnavailable,
 		},
-	)}
+	]}
 >
 	{#if !isUnavailable}
 		<div
@@ -92,10 +90,10 @@
 				class={[
 					"truncate text-lg font-semibold tracking-tight",
 					isUnavailable ? "text-zinc-500" : "text-zinc-100",
-				].join(" ")}
+				]}
 			>
 				<a href={url} target="_blank" rel="noopener">
-					{translatedServiceName}
+					{ExchangeNames[serviceName]}
 				</a>
 			</h2>
 
@@ -106,9 +104,10 @@
 			</p>
 
 			<div
-				class={clsx("pointer absolute right-1 top-1", {
-					"animate-spin": isLoading,
-				})}
+				class={[
+					"absolute right-1 top-1",
+					{ "animate-spin": isLoading },
+				]}
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -135,7 +134,7 @@
 					class={[
 						"text-sm font-medium",
 						isAvailable ? "text-zinc-400" : "text-zinc-600",
-					].join(" ")}
+					]}
 				>
 					{currencyName}
 				</span>

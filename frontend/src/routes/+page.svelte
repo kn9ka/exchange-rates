@@ -24,7 +24,3 @@
 		{/if}
 	{/each}
 </section>
-
-<style lang="postcss">
-	@reference "tailwindcss";
-</style>

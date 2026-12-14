@@ -1,7 +1,8 @@
 <script>
 	import Header from "../components/Header/Header.svelte";
-	import Footer from "../components/Footer/Footer.svelte";
 	import "../app.css";
+
+	let { children } = $props();
 </script>
 
 <main class="relative overflow-hidden text-zinc-100 min-h-dvh bg-[#09090b]">
@@ -32,7 +33,6 @@
            lg:px-10 lg:py-16"
 	>
 		<Header />
-		<slot />
-		<Footer />
+		{@render children()}
 	</div>
 </main>

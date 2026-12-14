@@ -1,6 +1,7 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 import tailwindcss from '@tailwindcss/vite';
+import adapter from '@sveltejs/adapter-static';
 
 export default defineConfig({
   fmt: {
@@ -99,5 +100,10 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [sveltekit(), tailwindcss()]),
+  plugins: lazyPlugins(() => [
+    sveltekit({
+      adapter: adapter(),
+    }),
+    tailwindcss(),
+  ]),
 });
