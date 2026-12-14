@@ -9,6 +9,11 @@
     "start": "tsx watch ./server.ts",
     "start:prod": "node dist/server.js",
     "build": "rm -rf dist && tsc -p tsconfig.json --outDir ./dist",
+    "build:worker": "node cloudflare/build.mjs",
+    "check:worker": "tsc -p cloudflare/tsconfig.json && npm run build:worker && cd cloudflare && cf deploy --prebuilt --dry-run",
+    "dev:worker": "tsx watch --include './app.ts' --include './plugins/**/*.ts' --include './routes/**/*.ts' --include './services/**/*.ts' --include './cloudflare/*.ts' cloudflare/dev.mjs",
+    "deploy:worker": "npm run build:worker && cd cloudflare && cf deploy --prebuilt",
+    "test:worker": "npm run build:worker && node --test cloudflare/worker.test.mjs",
     "format": "oxfmt --check .",
     "format:fix": "oxfmt .",
     "lint": "oxlint .",
@@ -28,14 +33,20 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/build-output-utils": "^1.0.2",
+    "@cloudflare/config": "^1.1.1",
+    "@cloudflare/workers-types": "^5.20261211.1",
     "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
+    "esbuild": "^0.28.2",
     "knip": "^6.56.0",
+    "miniflare": "^5.20261208.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "engines": {
-    "node": "24.x"
+    "node": "^24.22.0 || ^26.12.0"
   }
 }

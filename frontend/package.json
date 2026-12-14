@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "vp build",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "check": "cf workers types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "cf workers types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "deploy": "vp build && cf deploy --prebuilt",
     "deploy:check": "vp build && cf deploy --prebuilt --dry-run",
     "dev": "vp dev",
