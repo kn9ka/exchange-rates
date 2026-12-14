@@ -94,12 +94,12 @@ export class ContactExchange extends Exchange {
     const diff = now.getTime() - this.updated.getTime();
 
     if (diff < TEN_MINUTES && this.accessToken) {
-      console.log("using previous token: " + this.accessToken);
+      console.log("using previous token");
       return this.accessToken;
     }
 
     this.accessToken = null;
-    console.log("token was cleared: " + this.accessToken);
+    console.log("token was cleared");
     const token = await this.getAccessToken();
     this.updated = now;
 
